@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor Lantern Grand Prix — Kart Racer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <section id="viewport">
+    <canvas id="game" width="880" height="680"></canvas>
+    <div id="titleOverlay" class="overlay">
+      <div class="titleCard">
+        <div class="lanternRow">🏮 🏮 🏮</div>
+        <h1>HARBOR LANTERN<br><span>GRAND PRIX</span></h1>
+        <p class="tagline">Eight karts. Three laps around the lantern-lit bay.<br>
+        Grab item crates, dodge melon rinds, cross the finish first.</p>
+        <ul class="checklist">
+          <li>🏁 <b>Track</b> — quay, lighthouse hairpin &amp; market S-bends</li>
+          <li>🏎️ <b>Grid</b> — 8 racers, you start 5th</li>
+          <li>🎁 <b>Items</b> — nitro, bubble shield, melon rind, magnet</li>
+          <li>🔢 <b>Laps</b> — 3 laps, live positions &amp; minimap</li>
+        </ul>
+        <button id="startBtn">START RACE</button>
+        <p class="keys">↑ / W accelerate · ↓ / S brake · ← → steer · SPACE use item · R restart</p>
+      </div>
+    </div>
+    <div id="finishOverlay" class="overlay hidden">
+      <div class="titleCard">
+        <div class="lanternRow">🏆</div>
+        <h1 id="finishTitle">FINISH</h1>
+        <ol id="finishList"></ol>
+        <button id="againBtn">RACE AGAIN</button>
+        <p class="keys">or press R</p>
+      </div>
+    </div>
+  </section>
+
+  <aside id="sidebar">
+    <header>
+      <div class="sideTitle">🏮 HARBOR LANTERN GP</div>
+      <div class="sideSub">Lantern Bay Circuit · dusk final</div>
+    </header>
+
+    <div class="statRow">
+      <div class="stat big">
+        <label>LAP</label>
+        <div id="lapValue">1<span>/3</span></div>
+      </div>
+      <div class="stat big">
+        <label>POSITION</label>
+        <div id="posValue">5<span>/8</span></div>
+      </div>
+      <div class="stat">
+        <label>TIME</label>
+        <div id="timeValue">0:00.0</div>
+      </div>
+    </div>
+
+    <div id="itemBox">
+      <div id="itemIcon">🎁</div>
+      <div>
+        <label>ITEM — SPACE TO USE</label>
+        <div id="itemName">Drive through a glowing crate</div>
+      </div>
+    </div>
+
+    <canvas id="minimap" width="300" height="196"></canvas>
+
+    <h2>RACE ORDER</h2>
+    <ol id="orderList"></ol>
+
+    <div class="speedWrap">
+      <label>SPEED <span id="speedValue">0 km/h</span></label>
+      <div class="speedBar"><div id="speedFill"></div></div>
+    </div>
+
+    <footer>
+      <span>↑ accelerate</span><span>←→ steer</span><span>↓ brake</span>
+      <span>SPACE item</span><span>R restart</span>
+    </footer>
+  </aside>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/track.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/karts.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
